@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMC AI Council - Auto Bot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b1020;
+      color: #e2e8f0;
+      padding: 16px;
+    }
+    .container { max-width: 600px; margin: auto; }
+    .card {
+      background: #131b31;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 20px; margin: 0 0 6px; color: #ffffff; }
+    h2 { font-size: 15px; margin: 0 0 12px; color: #94a3b8; }
+    .badge {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b1020;
+      color: #fff;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .log-item {
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+    .log-time { color: #64748b; font-size: 11px; }
+    .status { font-weight: bold; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>SMC AI Council Bot</h1>
+      <div>
+        <span class="badge">LINKUSD: 1 Lot</span>
+        <span class="badge">100x Isolated</span>
+        <span class="badge">Risk: ₹5</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>API Keys (Local Save)</h2>
+      <input type="password" id="deltaKey" placeholder="Delta Exchange API Key" />
+      <input type="password" id="deltaSecret" placeholder="Delta Exchange Secret Key" />
+      <input type="password" id="geminiKey" placeholder="Gemini AI API Key" />
+      <button onclick="saveKeys()">Save Keys</button>
+      <p id="saveMsg" style="font-size:12px; color:#4ade80; margin-top:8px;"></p>
+    </div>
+
+    <div class="card">
+      <h2>Live Bot Activity Logs</h2>
+      <div id="logs">লোড হচ্ছে...</div>
+    </div>
+  </div>
+
+  <script>
+    function saveKeys() {
+      localStorage.setItem("deltaKey", document.getElementById("deltaKey").value);
+      localStorage.setItem("deltaSecret", document.getElementById("deltaSecret").value);
+      localStorage.setItem("geminiKey", document.getElementById("geminiKey").value);
+      document.getElementById("saveMsg").innerText = "সেভ হয়েছে! (ব্যাকগ্রাউন্ড অটো-ট্রেডের জন্য এই কী-গুলো GitHub Secrets-এও বসিয়ে রাখুন)";
+    }
+
+    document.getElementById("deltaKey").value = localStorage.getItem("deltaKey") || "";
+    document.getElementById("deltaSecret").value = localStorage.getItem("deltaSecret") || "";
+    document.getElementById("geminiKey").value = localStorage.getItem("geminiKey") || "";
+
+    async function loadLogs() {
+      try {
+        const res = await fetch("trade_log.json?t=" + Date.now());
+        const data = await res.json();
+        const box = document.getElementById("logs");
+        box.innerHTML = data.map(item => `
+          <div class="log-item">
+            <div class="log-time">${item.time} • ${item.symbol}</div>
+            <div class="status">${item.status}</div>
+            <div>${item.details}</div>
+          </div>
+        `).join("");
+      } catch (e) {
+        document.getElementById("logs").innerText = "এখনো কোনো লগ তৈরি হয়নি। বট একবার রান হলে এখানে দেখা যাবে।";
+      }
+    }
+    loadLogs();
+  </script>
+</body>
+</html>
