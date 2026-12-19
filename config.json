@@ -1,0 +1,24 @@
+{
+  "exchange_base_url": "https://api.india.delta.exchange",
+  "symbol": "LINKUSD",
+  "timeframe": "15m",
+  "leverage": 100,
+  "margin_mode": "isolated",
+  "linkusd_fixed_lot": 1,
+  "risk_per_trade_inr": 5.0,
+  "usd_to_inr": 86.0,
+  "min_rr_ratio": 2.0,
+  "target_rr_ratio": 4.0,
+  "max_daily_sl": 2,
+  "trailing_sl": {
+    "enabled": true,
+    "activate_at_rr": 1.0,
+    "trail_step_rr": 0.5
+  },
+  "kill_zones_utc": {
+    "asia": [0, 4],
+    "london": [7, 10],
+    "new_york": [12, 16]
+  },
+  "trade_24_7": true
+}
