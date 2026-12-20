@@ -1,5 +1,11 @@
 [
   {
+    "time": "2026-12-20 12:44 UTC",
+    "symbol": "LINKUSD",
+    "status": "SCANNING",
+    "details": "No SMC setup at 7.956"
+  },
+  {
     "time": "2026-12-20 06:23 UTC",
     "symbol": "LINKUSD",
     "status": "TRADE_EXECUTED",
