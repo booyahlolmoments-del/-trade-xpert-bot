@@ -1,5 +1,11 @@
 [
   {
+    "time": "2026-12-23 21:28 UTC",
+    "symbol": "LINKUSD",
+    "status": "TRADE_EXECUTED",
+    "details": "SELL 1 lot | Resp: {'error': {'code': 'ip_not_whitelisted_for_api_key', 'context': {'client_ip': '134.138.41.152'}}, 'success': False}"
+  },
+  {
     "time": "2026-12-23 16:27 UTC",
     "symbol": "LINKUSD",
     "status": "TRADE_EXECUTED",
