@@ -1,5 +1,11 @@
 [
   {
+    "time": "2026-12-23 08:57 UTC",
+    "symbol": "LINKUSD",
+    "status": "SCANNING",
+    "details": "No SMC setup at 7.731"
+  },
+  {
     "time": "2026-12-23 02:21 UTC",
     "symbol": "LINKUSD",
     "status": "SCANNING",
