@@ -1,5 +1,11 @@
 [
   {
+    "time": "2026-12-27 19:35 UTC",
+    "symbol": "LINKUSD",
+    "status": "TRADE_EXECUTED",
+    "details": "SELL 1 lot | Resp: {'error': {'code': 'ip_not_whitelisted_for_api_key', 'context': {'client_ip': '20.40.236.226'}}, 'success': False}"
+  },
+  {
     "time": "2026-12-27 14:57 UTC",
     "symbol": "LINKUSD",
     "status": "TRADE_EXECUTED",
@@ -172,11 +178,5 @@
     "symbol": "LINKUSD",
     "status": "TRADE_EXECUTED",
     "details": "SELL 1 lot | Resp: {'error': {'code': 'ip_not_whitelisted_for_api_key', 'context': {'client_ip': '20.109.95.65'}}, 'success': False}"
-  },
-  {
-    "time": "2026-12-20 17:32 UTC",
-    "symbol": "LINKUSD",
-    "status": "SCANNING",
-    "details": "No SMC setup at 7.969"
   }
 ]
