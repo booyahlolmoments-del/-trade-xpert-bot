@@ -1,5 +1,11 @@
 [
   {
+    "time": "2026-12-31 02:26 UTC",
+    "symbol": "LINKUSD",
+    "status": "TRADE_EXECUTED",
+    "details": "BUY 1 lot | Resp: {'error': {'code': 'ip_not_whitelisted_for_api_key', 'context': {'client_ip': '18.233.87.154'}}, 'success': False}"
+  },
+  {
     "time": "2026-12-30 21:59 UTC",
     "symbol": "LINKUSD",
     "status": "TRADE_EXECUTED",
@@ -172,11 +178,5 @@
     "symbol": "LINKUSD",
     "status": "TRADE_EXECUTED",
     "details": "SELL 1 lot | Resp: {'error': {'code': 'ip_not_whitelisted_for_api_key', 'context': {'client_ip': '134.138.41.152'}}, 'success': False}"
-  },
-  {
-    "time": "2026-12-23 16:27 UTC",
-    "symbol": "LINKUSD",
-    "status": "TRADE_EXECUTED",
-    "details": "BUY 1 lot | Resp: {'error': {'code': 'ip_not_whitelisted_for_api_key', 'context': {'client_ip': '134.33.100.29'}}, 'success': False}"
   }
 ]
